@@ -1,0 +1,1834 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ChaatBot | AI Indian Street Food Kiosk</title>
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #FF4D00;
+            --primary-dark: #cc3d00;
+            --secondary: #FFB800;
+            --accent: #4CAF50;
+            --bg-dark: #0A0A0A;
+            --card-dark: #1A1A1A;
+            --text-light: #F5F5F5;
+            --text-muted: #A0A0A0;
+            --spice-mild: #4CAF50;
+            --spice-medium: #FFB800;
+            --spice-spicy: #FF4D00;
+            --spice-extra: #8B0000;
+            --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            user-select: none;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            font-family: 'Outfit', sans-serif;
+            background: var(--bg-dark);
+            color: var(--text-light);
+            overflow-x: hidden;
+            line-height: 1.5;
+        }
+
+        h1, h2, h3, .brand {
+            font-family: 'Space Grotesk', sans-serif;
+        }
+
+        .hidden {
+            display: none !important;
+        }
+
+        /* --- LANDING PAGE STYLES --- */
+        #landing-page {
+            min-height: 100vh;
+            background: radial-gradient(circle at top right, #2a1500, #0a0a0a);
+        }
+
+        nav {
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            padding: 1.5rem 5%;
+            background: rgba(10, 10, 10, 0.8);
+            backdrop-filter: blur(10px);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .logo {
+            font-size: 1.75rem;
+            font-weight: 700;
+            color: var(--primary);
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .hero {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+            padding: 6rem 5%;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .hero h1 {
+            font-size: clamp(2.5rem, 8vw, 4.5rem);
+            line-height: 1.1;
+            margin-bottom: 1.5rem;
+            background: linear-gradient(to bottom right, #fff, #ff9d00);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .hero p {
+            font-size: 1.25rem;
+            color: var(--text-muted);
+            max-width: 700px;
+            margin-bottom: 3rem;
+        }
+
+        .btn-primary {
+            background: var(--primary);
+            color: white;
+            padding: 1.25rem 3rem;
+            border-radius: 100px;
+            font-size: 1.5rem;
+            font-weight: 600;
+            border: none;
+            cursor: pointer;
+            transition: var(--transition);
+            box-shadow: 0 10px 30px rgba(255, 77, 0, 0.3);
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 40px rgba(255, 77, 0, 0.5);
+            background: var(--primary-dark);
+        }
+
+        /* Vending Machine CSS Art */
+        .vending-illustration {
+            width: 300px;
+            height: 500px;
+            margin: 4rem auto;
+            position: relative;
+            background: #111;
+            border-radius: 20px;
+            border: 4px solid #333;
+            box-shadow: 0 0 50px rgba(255, 77, 0, 0.1);
+            overflow: hidden;
+        }
+
+        .machine-screen {
+            width: 80%;
+            height: 40%;
+            background: #1a1a1a;
+            margin: 10% auto;
+            border-radius: 10px;
+            border: 2px solid #222;
+            position: relative;
+        }
+
+        .machine-screen::after {
+            content: '';
+            position: absolute;
+            top: 20%;
+            left: 10%;
+            width: 80%;
+            height: 10%;
+            background: var(--primary);
+            filter: blur(15px);
+            opacity: 0.3;
+        }
+
+        .machine-dispenser {
+            width: 60%;
+            height: 20%;
+            background: #000;
+            position: absolute;
+            bottom: 10%;
+            left: 20%;
+            border-radius: 10px;
+            border: 2px solid #333;
+        }
+
+        /* Feature Cards */
+        .features {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            padding: 5% 5%;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .feature-card {
+            background: var(--card-dark);
+            padding: 2.5rem;
+            border-radius: 24px;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            transition: var(--transition);
+        }
+
+        .feature-card:hover {
+            border-color: var(--primary);
+            transform: translateY(-10px);
+        }
+
+        .feature-icon {
+            color: var(--primary);
+            margin-bottom: 1.5rem;
+        }
+
+        .feature-card h3 {
+            margin-bottom: 1rem;
+            font-size: 1.5rem;
+        }
+
+        .feature-card p {
+            color: var(--text-muted);
+        }
+
+        /* --- KIOSK UI STYLES --- */
+        #kiosk-ui {
+            height: 100vh;
+            display: grid;
+            grid-template-rows: auto 1fr;
+            background: #050505;
+        }
+
+        .top-bar {
+            padding: 1rem 2rem;
+            background: var(--card-dark);
+            border-bottom: 1px solid #333;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .kiosk-main {
+            display: grid;
+            grid-template-columns: 240px 1fr 380px;
+            overflow: hidden;
+        }
+
+        /* Sidebar Navigation */
+        .sidebar {
+            background: #111;
+            padding: 1.5rem 0;
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+        }
+
+        .nav-item {
+            padding: 1.25rem 2rem;
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            cursor: pointer;
+            transition: var(--transition);
+            border-right: 4px solid transparent;
+            color: var(--text-muted);
+        }
+
+        .nav-item.active {
+            color: white;
+            background: rgba(255, 184, 0, 0.1);
+            border-right-color: var(--secondary);
+        }
+
+        .nav-item:hover:not(.active) {
+            color: white;
+            background: rgba(255, 255, 255, 0.05);
+        }
+
+        /* Food Grid */
+        .content-area {
+            padding: 2rem;
+            overflow-y: auto;
+        }
+
+        .food-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 2rem;
+        }
+
+        .food-card {
+            background: var(--card-dark);
+            border-radius: 20px;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            border: 1px solid #222;
+            transition: var(--transition);
+        }
+
+        .food-card:hover {
+            transform: scale(1.02);
+            border-color: #444;
+        }
+
+        .food-img {
+            width: 100%;
+            height: 180px;
+            background: #252525;
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #444;
+        }
+
+        .food-img img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .food-info {
+            padding: 1.5rem;
+            flex-grow: 1;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .food-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 0.5rem;
+        }
+
+        .food-price {
+            color: var(--secondary);
+            font-weight: 700;
+            font-size: 1.25rem;
+        }
+
+        .food-desc {
+            color: var(--text-muted);
+            font-size: 0.875rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .spice-badge {
+            font-size: 0.75rem;
+            padding: 2px 8px;
+            border-radius: 4px;
+            background: rgba(255, 255, 255, 0.1);
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+        }
+
+        .btn-add {
+            margin-top: auto;
+            width: 100%;
+            background: rgba(255, 255, 255, 0.1);
+            color: white;
+            border: none;
+            padding: 1rem;
+            border-radius: 12px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+        }
+
+        .btn-add:hover {
+            background: var(--primary);
+        }
+
+        /* Specials Section */
+        .specials-banner {
+            background: linear-gradient(135deg, #FF4D00, #FFB800);
+            padding: 2rem;
+            border-radius: 24px;
+            margin-bottom: 2.5rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .specials-text h2 {
+            font-size: 2rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .specials-badge {
+            background: white;
+            color: var(--primary);
+            padding: 4px 12px;
+            border-radius: 100px;
+            font-weight: 700;
+            font-size: 0.875rem;
+        }
+
+        /* Basket Panel */
+        .basket-panel {
+            background: var(--card-dark);
+            border-left: 1px solid #333;
+            display: flex;
+            flex-direction: column;
+            padding: 1.5rem;
+        }
+
+        .basket-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 2rem;
+        }
+
+        .basket-items {
+            flex-grow: 1;
+            overflow-y: auto;
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+
+        .basket-item {
+            display: flex;
+            gap: 1rem;
+            background: rgba(255, 255, 255, 0.03);
+            padding: 1rem;
+            border-radius: 16px;
+        }
+
+        .basket-item-info h4 {
+            font-size: 1rem;
+            margin-bottom: 0.25rem;
+        }
+
+        .quantity-controls {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            margin-top: 0.5rem;
+        }
+
+        .qty-btn {
+            width: 28px;
+            height: 28px;
+            border-radius: 50%;
+            border: 1px solid #444;
+            background: transparent;
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+        }
+
+        .basket-footer {
+            margin-top: 2rem;
+            padding-top: 1.5rem;
+            border-top: 1px solid #333;
+        }
+
+        .total-row {
+            display: flex;
+            justify-content: space-between;
+            font-size: 1.5rem;
+            font-weight: 700;
+            margin-bottom: 1.5rem;
+        }
+
+        .btn-checkout {
+            width: 100%;
+            background: var(--accent);
+            color: white;
+            border: none;
+            padding: 1.25rem;
+            border-radius: 16px;
+            font-weight: 700;
+            font-size: 1.25rem;
+            cursor: pointer;
+            box-shadow: 0 10px 20px rgba(76, 175, 80, 0.2);
+        }
+
+        /* Voice Assistant Overlay */
+        .assistant-overlay {
+            position: fixed;
+            bottom: 2rem;
+            right: 2rem;
+            z-index: 2000;
+            display: flex;
+            flex-direction: column;
+            align-items: flex-end;
+            gap: 1rem;
+        }
+
+        .mic-fab {
+            width: 72px;
+            height: 72px;
+            background: var(--primary);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            cursor: pointer;
+            box-shadow: 0 10px 30px rgba(255, 77, 0, 0.4);
+            transition: var(--transition);
+            border: none;
+            position: relative;
+        }
+
+        .mic-fab::after {
+            content: 'Voice Help';
+            position: absolute;
+            top: -40px;
+            background: rgba(0,0,0,0.8);
+            color: white;
+            padding: 4px 12px;
+            border-radius: 8px;
+            font-size: 0.75rem;
+            white-space: nowrap;
+            opacity: 0;
+            transition: 0.3s;
+        }
+
+        .mic-fab:hover::after { opacity: 1; }
+
+        .mic-fab:hover {
+            transform: scale(1.1);
+            background: var(--primary-dark);
+        }
+
+        .mic-fab.listening {
+            background: #ff3b30;
+            animation: pulse-red 1.5s infinite;
+        }
+
+        .mic-fab.thinking {
+            background: var(--secondary);
+            animation: bounce-small 0.8s infinite;
+        }
+
+        @keyframes bounce-small {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-5px); }
+        }
+
+        @keyframes pulse-red {
+            0% { box-shadow: 0 0 0 0 rgba(255, 59, 48, 0.7); }
+            70% { box-shadow: 0 0 0 20px rgba(255, 59, 48, 0); }
+            100% { box-shadow: 0 0 0 0 rgba(255, 59, 48, 0); }
+        }
+
+        .assistant-bubble {
+            background: white;
+            color: black;
+            padding: 1.5rem;
+            border-radius: 24px;
+            border-bottom-right-radius: 4px;
+            max-width: 320px;
+            box-shadow: 0 20px 50px rgba(0,0,0,0.2);
+            position: relative;
+            transform-origin: bottom right;
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            opacity: 0;
+            transform: scale(0.8) translateY(30px);
+            pointer-events: none;
+        }
+
+        .assistant-bubble.show {
+            opacity: 1;
+            transform: scale(1) translateY(0);
+            pointer-events: auto;
+        }
+
+        .language-picker {
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+            margin-top: 1rem;
+        }
+
+        .lang-btn {
+            padding: 0.75rem 1.25rem;
+            border-radius: 12px;
+            border: 1px solid #ddd;
+            background: white;
+            cursor: pointer;
+            font-weight: 600;
+            transition: var(--transition);
+            text-align: left;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .lang-btn:hover {
+            background: #f0f0f0;
+            border-color: var(--primary);
+        }
+
+        .listening-indicator {
+            display: flex;
+            gap: 3px;
+            margin-top: 10px;
+            height: 15px;
+            align-items: center;
+        }
+
+        .bar {
+            width: 3px;
+            background: var(--primary);
+            border-radius: 2px;
+            animation: bar-height 0.5s ease-in-out infinite alternate;
+        }
+
+        @keyframes bar-height {
+            from { height: 4px; }
+            to { height: 15px; }
+        }
+
+        /* Transcription animation */
+        .transcription {
+            font-size: 0.875rem;
+            color: var(--primary);
+            font-style: italic;
+            margin-top: 0.5rem;
+            min-height: 1.2em;
+        }
+
+        /* Preparation Visual */
+        .prep-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.9);
+            z-index: 3000;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+        }
+
+        .prep-loader {
+            width: 120px;
+            height: 120px;
+            border: 6px solid #222;
+            border-top: 6px solid var(--secondary);
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+            margin-bottom: 2rem;
+        }
+
+        @keyframes spin { 100% { transform: rotate(360deg); } }
+
+        /* Customization Modal Extensions */
+        .modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.85);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 1000;
+            backdrop-filter: blur(5px);
+        }
+
+        .modal {
+            background: #111;
+            width: 90%;
+            max-width: 500px;
+            border-radius: 32px;
+            padding: 2.5rem;
+            border: 1px solid #333;
+        }
+
+        .spice-selector {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 0.75rem;
+            margin: 1.5rem 0;
+        }
+
+        .spice-opt {
+            padding: 1rem;
+            border: 2px solid #222;
+            border-radius: 16px;
+            text-align: center;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .spice-opt.selected {
+            border-color: var(--primary);
+            background: rgba(255, 77, 0, 0.1);
+        }
+
+        .add-on-list {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .add-on {
+            padding: 0.5rem 1rem;
+            background: #222;
+            border-radius: 100px;
+            font-size: 0.875rem;
+            cursor: pointer;
+        }
+
+        .add-on.selected {
+            background: var(--secondary);
+            color: black;
+        }
+
+        /* Animations */
+        @keyframes pop {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.15); }
+            100% { transform: scale(1); }
+        }
+
+        .pop { animation: pop 0.3s ease-out; }
+
+        /* Responsive */
+        @media (max-width: 1024px) {
+            .kiosk-main {
+                grid-template-columns: 80px 1fr 340px;
+            }
+            .nav-item span { display: none; }
+            .nav-item { justify-content: center; padding: 1.5rem; }
+        }
+
+        @media (max-width: 768px) {
+            .kiosk-main {
+                grid-template-columns: 1fr;
+                grid-template-rows: auto 1fr auto;
+            }
+            .sidebar {
+                flex-direction: row;
+                overflow-x: auto;
+                padding: 0.5rem;
+            }
+            .basket-panel {
+                height: 300px;
+                border-left: none;
+                border-top: 1px solid #333;
+            }
+        }
+
+        /* Payment Screen */
+        .payment-modal {
+            background: white;
+            color: black;
+            width: 95%;
+            max-width: 450px;
+            padding: 2rem;
+            border-radius: 28px;
+            text-align: center;
+        }
+
+        .upi-qr {
+            width: 200px;
+            height: 200px;
+            background: #f5f5f5;
+            margin: 1.5rem auto;
+            border: 8px solid white;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+        }
+
+        .qr-scanner-line {
+            position: absolute;
+            width: 100%;
+            height: 2px;
+            background: var(--primary);
+            top: 0;
+            animation: scan 2s linear infinite;
+        }
+
+        @keyframes scan { 
+            0% { top: 0; } 
+            50% { top: 100%; } 
+            100% { top: 0; } 
+        }
+
+        .payment-methods {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 1rem;
+            margin-top: 1.5rem;
+        }
+
+        .pay-btn {
+            border: 1px solid #ddd;
+            padding: 1rem;
+            border-radius: 12px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 0.5rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .pay-btn:hover { background: #f9f9f9; border-color: var(--primary); }
+
+        /* Status Steps */
+        .status-tracker {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 2rem;
+            width: 100%;
+            max-width: 500px;
+        }
+
+        .status-dot {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background: #333;
+            position: relative;
+            transition: all 0.5s ease;
+        }
+
+        .status-dot.active { 
+            background: var(--secondary); 
+            box-shadow: 0 0 15px var(--secondary);
+            transform: scale(1.3);
+        }
+        
+        .status-dot.done { background: var(--accent); }
+
+        .progress-container {
+            width: 100%;
+            height: 8px;
+            background: #222;
+            border-radius: 10px;
+            margin: 2rem 0;
+            overflow: hidden;
+        }
+
+        .progress-bar {
+            height: 100%;
+            background: var(--secondary);
+            width: 0%;
+            transition: width 0.5s ease;
+        }
+
+        /* Feedback Styles */
+        .rating-stars {
+            display: flex;
+            gap: 0.5rem;
+            justify-content: center;
+            margin: 1.5rem 0;
+            color: #ddd;
+        }
+
+        .star { cursor: pointer; transition: var(--transition); }
+        .star.active { color: var(--secondary); }
+        .star:hover { transform: scale(1.2); }
+    </style>
+</head>
+<body>
+
+    <!-- LANDING PAGE -->
+    <div id="landing-page">
+        <nav>
+            <div class="logo">
+                <i data-lucide="bot"></i>
+                <span class="brand">ChaatBot</span>
+            </div>
+            <div class="nav-links">
+                <button class="btn-primary" style="padding: 0.75rem 1.5rem; font-size: 1rem;" onclick="startOrdering()">
+                    Order Now
+                </button>
+            </div>
+        </nav>
+
+        <section class="hero">
+            <div class="specials-badge" style="margin-bottom: 1rem;">INDIA'S FIRST AI CAFE</div>
+            <h1>The Future of <br><span style="color: var(--secondary);">Indian Street Food</span></h1>
+            <p>Experience hygiene meets heritage. ChaatBot combines AI precision with artisanal flavors for the perfect street food experience—untouched by hands, perfected by technology.</p>
+            
+            <button class="btn-primary" onclick="startOrdering()">
+                <span>Start Ordering</span>
+                <i data-lucide="arrow-right"></i>
+            </button>
+
+            <!-- CSS Art Vending Machine -->
+            <div class="vending-illustration">
+                <div class="machine-screen"></div>
+                <div style="position: absolute; top: 55%; left: 10%; background: #222; width: 30%; height: 5%; border-radius: 5px;"></div>
+                <div style="position: absolute; top: 62%; left: 10%; background: #222; width: 30%; height: 5%; border-radius: 5px;"></div>
+                <div style="position: absolute; top: 69%; left: 10%; background: #222; width: 30%; height: 5%; border-radius: 5px;"></div>
+                <div class="machine-dispenser"></div>
+            </div>
+        </section>
+
+        <section class="features">
+            <div class="feature-card">
+                <i data-lucide="mic" class="feature-icon"></i>
+                <h3>AI Voice Ordering</h3>
+                <p>Order naturally in English, Hindi, or Kannada. Our AI assistant understands your slang and preferences.</p>
+            </div>
+            <div class="feature-card">
+                <i data-lucide="zap" class="feature-icon"></i>
+                <h3>60-Second Prep</h3>
+                <p>From touch to plate in under a minute. Automated assembly ensures standard taste every single time.</p>
+            </div>
+            <div class="feature-card">
+                <i data-lucide="shield-check" class="feature-icon"></i>
+                <h3>Ultra-Hygienic</h3>
+                <p>Zero human contact. Fully enclosed environment with automated UV-C sterilization between prepare cycles.</p>
+            </div>
+            <div class="feature-card">
+                <i data-lucide="heart" class="feature-icon"></i>
+                <h3>Smart Spice Memory</h3>
+                <p>ChaatBot remembers exactly how "theekha" you like it. Your perfect plate, saved to your profile.</p>
+            </div>
+        </section>
+
+        <footer style="padding: 4rem 5%; text-align: center; border-top: 1px solid #222;">
+            <p style="color: var(--text-muted)">© 2026 ChaatBot Vending Systems. All Rights Reserved.</p>
+        </footer>
+    </div>
+
+    <!-- ORDERING KIOSK UI -->
+    <div id="kiosk-ui" class="hidden">
+        <header class="top-bar">
+            <div class="logo">
+                <i data-lucide="bot"></i>
+                <span class="brand">ChaatBot</span>
+            </div>
+            <div style="display: flex; gap: 1rem; align-items: center;">
+                <button class="nav-item" style="padding: 0.5rem 1rem; border: 1px solid #333; border-radius: 8px;">
+                    <i data-lucide="languages"></i>
+                    <span>English</span>
+                </button>
+                <div id="ai-assistant" style="background: var(--primary); width: 44px; height: 44px; border-radius: 50%; display: flex; align-items: center; justify-content: center; cursor: pointer;">
+                    <i data-lucide="mic" style="color: white; width: 20px;"></i>
+                </div>
+            </div>
+        </header>
+
+        <main class="kiosk-main">
+            <aside class="sidebar" id="category-sidebar">
+                <div class="nav-item active" data-category="pani-puri">
+                    <i data-lucide="circle-dot"></i>
+                    <span>Pani Puri</span>
+                </div>
+                <div class="nav-item" data-category="dahi-puri">
+                    <i data-lucide="circle"></i>
+                    <span>Dahi Puri</span>
+                </div>
+                <div class="nav-item" data-category="chaat">
+                    <i data-lucide="layers"></i>
+                    <span>Chaat</span>
+                </div>
+                <div class="nav-item" data-category="drinks">
+                    <i data-lucide="cup-soda"></i>
+                    <span>Drinks</span>
+                </div>
+                <div class="nav-item" data-category="specials">
+                    <i data-lucide="star"></i>
+                    <span>Specials</span>
+                </div>
+            </aside>
+
+            <section class="content-area">
+                <div class="specials-banner" id="banner-specials">
+                    <div class="specials-text">
+                        <span class="specials-badge">TODAY'S SPECIAL - 30% OFF</span>
+                        <h2>Pani Puri & Samosa Chaat</h2>
+                        <p>Get a flat 30% discount on today's curated selections!</p>
+                    </div>
+                    <button class="btn-primary" style="background: white; color: black; padding: 0.75rem 1.5rem; font-size: 1rem;" onclick="addSpecialsToCart()">
+                        Add Specials
+                    </button>
+                </div>
+
+                <div class="food-grid" id="food-container">
+                    <!-- Cards injected by JS -->
+                </div>
+            </section>
+
+            <aside class="basket-panel">
+                <div class="basket-header">
+                    <h3>Your Tray</h3>
+                    <span id="cart-count" style="background: var(--primary); color: white; padding: 2px 10px; border-radius: 100px; font-size: 0.875rem;">0 Items</span>
+                </div>
+                
+                <div class="basket-items" id="basket-items">
+                    <!-- Basket Items injected by JS -->
+                    <div style="text-align: center; color: var(--text-muted); margin-top: 4rem;">
+                        <i data-lucide="shopping-basket" style="width: 48px; height: 48px; margin-bottom: 1rem; opacity: 0.5;"></i>
+                        <p>Your basket is empty</p>
+                    </div>
+                </div>
+
+                <div class="basket-footer">
+                    <div class="total-row">
+                        <span>Total</span>
+                        <span id="total-amount">₹0.00</span>
+                    </div>
+                    <button class="btn-checkout" onclick="checkout()">
+                        Checkout Now
+                    </button>
+                </div>
+            </aside>
+        </main>
+    </div>
+
+    <!-- VOICE ASSISTANT -->
+    <div class="assistant-overlay" id="assistant-overlay">
+        <div class="assistant-bubble" id="assistant-bubble">
+            <div id="status-label" style="font-size: 0.65rem; color: var(--primary); font-weight: 700; margin-bottom: 4px; text-transform: uppercase; letter-spacing: 1px;">ChaatBot Assistant</div>
+            <div id="assistant-text">Hello! I'm ChaatBot. How can I help you today?</div>
+            <div id="interaction-feedback" class="hidden">
+                <div class="listening-indicator">
+                    <div class="bar" style="animation-delay: 0s"></div>
+                    <div class="bar" style="animation-delay: 0.1s"></div>
+                    <div class="bar" style="animation-delay: 0.2s"></div>
+                    <div class="bar" style="animation-delay: 0.3s"></div>
+                </div>
+            </div>
+            <div class="transcription" id="transcription"></div>
+            <div class="language-picker" id="language-picker">
+                <button class="lang-btn" onclick="selectLanguage('en-US')">
+                    <span>English Assistant</span>
+                    <i data-lucide="chevron-right" style="width: 16px"></i>
+                </button>
+                <button class="lang-btn" onclick="selectLanguage('kn-IN')">
+                    <span>ಕನ್ನಡ ಸಹಾಯಕ (Kannada)</span>
+                    <i data-lucide="chevron-right" style="width: 16px"></i>
+                </button>
+            </div>
+        </div>
+        <button class="mic-fab" id="mic-btn" onclick="toggleVoiceAssistant()">
+            <i data-lucide="mic" id="mic-icon"></i>
+        </button>
+    </div>
+
+    <!-- ORDER SUMMARY MODAL -->
+    <div id="summary-modal" class="modal-overlay hidden">
+        <div class="modal" style="background: white; color: black; max-width: 450px;">
+            <h2 style="color: var(--bg-dark)">Order Summary</h2>
+            <div id="summary-items" style="margin: 1.5rem 0; border-top: 1px solid #eee; padding-top: 1rem;">
+                <!-- Summary items injected by JS -->
+            </div>
+            <div style="background: #f9f9f9; padding: 1rem; border-radius: 12px; margin-bottom: 2rem;">
+                <div class="total-row" style="margin: 0; font-size: 1.1rem; color: #666;">
+                    <span>Wait time</span>
+                    <span>~4 mins</span>
+                </div>
+                <div class="total-row" style="margin: 0.5rem 0 0 0; font-size: 1.4rem; color: black;">
+                    <span>Total</span>
+                    <span id="summary-total">₹0.00</span>
+                </div>
+            </div>
+            <div style="display: flex; gap: 1rem;">
+                <button class="btn-add" style="background: #eee; color: black;" onclick="closeSummary()">Back</button>
+                <button class="btn-primary" style="flex:grow: 1;" onclick="openPayment()">Pay & Confirm</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- PAYMENT MODAL -->
+    <div id="payment-modal" class="modal-overlay hidden">
+        <div class="payment-modal">
+            <h2 style="margin-bottom: 0.5rem;">Secure Payment</h2>
+            <p style="color: #666;">Scan QR or choose a method</p>
+            
+            <div class="upi-qr" id="qr-container">
+                <div class="qr-scanner-line"></div>
+                <i data-lucide="qr-code" style="width: 120px; height: 120px; color: #333;"></i>
+            </div>
+            
+            <div class="payment-methods">
+                <div class="pay-btn" onclick="simulatePayment('UPI')"><i data-lucide="smartphone"></i><span>UPI</span></div>
+                <div class="pay-btn" onclick="simulatePayment('Card')"><i data-lucide="credit-card"></i><span>Card</span></div>
+            </div>
+
+            <button class="btn-add" style="background: #eee; color: black; margin-top: 2rem; width: 100%;" onclick="closePayment()">Cancel</button>
+        </div>
+    </div>
+
+    <!-- FEEDBACK SCREEN -->
+    <div id="feedback-screen" class="prep-overlay hidden" style="background: var(--bg-dark);">
+        <i data-lucide="party-popper" style="width: 80px; height: 80px; color: var(--secondary); margin-bottom: 2rem;"></i>
+        <h1>How was the Chaat?</h1>
+        <p style="color: var(--text-muted); margin-bottom: 2rem;">Your feedback helps ChaatBot learn your taste.</p>
+        
+        <div class="rating-stars" id="feedback-stars">
+            <i data-lucide="star" class="star" onclick="rate(1)"></i>
+            <i data-lucide="star" class="star" onclick="rate(2)"></i>
+            <i data-lucide="star" class="star" onclick="rate(3)"></i>
+            <i data-lucide="star" class="star" onclick="rate(4)"></i>
+            <i data-lucide="star" class="star" onclick="rate(5)"></i>
+        </div>
+
+        <div style="display: flex; gap: 1rem; width: 100%; max-width: 400px;">
+            <button class="btn-primary" style="flex: 1;" onclick="finishFeedback()">Submit</button>
+        </div>
+    </div>
+
+    <!-- PREPARATION SCREEN (Updated) -->
+    <div id="prep-screen" class="prep-overlay hidden">
+        <div class="prep-loader"></div>
+        <h1 style="color: var(--secondary); margin-bottom: 0.5rem;" id="prep-status-title">Order Confirmed</h1>
+        <div class="progress-container" style="max-width: 400px;">
+            <div id="prep-progress" class="progress-bar"></div>
+        </div>
+        <p id="prep-talk" style="max-width: 400px; color: var(--text-muted); min-height: 3em;"></p>
+        
+        <div class="status-tracker">
+            <div class="status-dot active" id="dot-1"></div>
+            <div class="status-dot" id="dot-2"></div>
+            <div class="status-dot" id="dot-3"></div>
+            <div class="status-dot" id="dot-4"></div>
+        </div>
+        
+        <p style="margin-top: 3rem; color: var(--secondary); font-weight: 600;">Queue ID: #CB-204</p>
+    </div>
+
+    <!-- Modal for Customization -->
+    <div id="custom-modal" class="modal-overlay hidden">
+        <div class="modal">
+            <h2 id="modal-item-name">Customize Item</h2>
+            <p style="color: var(--text-muted); margin-bottom: 2rem;">Adjust your spice levels and add-ons</p>
+            
+            <label style="font-weight: 600;">Spice Level</label>
+            <div class="spice-selector">
+                <div class="spice-opt selected" data-spice="mild">Mild (Child Friendly)</div>
+                <div class="spice-opt" data-spice="medium">Medium (Standard)</div>
+                <div class="spice-opt" data-spice="spicy">Spicy (Street Style)</div>
+                <div class="spice-opt" data-spice="extra">Extra Spicy (Warning)</div>
+            </div>
+
+            <label style="font-weight: 600;">Preference</label>
+            <div class="add-on-list">
+                <div class="add-on">Less Onion</div>
+                <div class="add-on">Extra Sev</div>
+                <div class="add-on">Crispy Puri</div>
+                <div class="add-on">No Ginger</div>
+            </div>
+
+            <div style="display: flex; gap: 1rem; margin-top: 2rem;">
+                <button class="btn-add" style="background: #333;" onclick="closeModal()">Back</button>
+                <button class="btn-primary" style="flex-grow: 1; padding: 1rem;" onclick="confirmAdd()">Add to Tray</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // --- CONSTANTS & STATE ---
+        const FOOD_ITEMS = [
+            { id: 1, name: 'Mumbai Pani Puri', category: 'pani-puri', price: 60, desc: '6 Crispy puris with chilled, spiced water & tangy pulp.', spice: 'spicy', img: 'https://images.unsplash.com/photo-1601050690597-df056fb01793?auto=format&fit=crop&q=80&w=800', isSpecial: true },
+            { id: 2, name: 'Samosa Chaat', category: 'chaat', price: 85, desc: 'Crushed samosas under spicy peas, yogurt & mint chutney.', spice: 'spicy', img: 'https://images.unsplash.com/photo-1626307416562-ee839676f5fc?auto=format&fit=crop&q=80&w=800', isSpecial: true },
+            { id: 3, name: 'Classic Dahi Puri', category: 'dahi-puri', price: 80, desc: 'Creamy sweetened yogurt, pomegranate, and crunchy sev.', spice: 'medium', img: 'https://images.unsplash.com/photo-1645177623570-ad485afb6cd4?auto=format&fit=crop&q=80&w=800' },
+            { id: 4, name: 'Special Sev Puri', category: 'chaat', price: 70, desc: 'Flat papdis topped with spiced potatoes & mountain of sev.', spice: 'medium', img: 'https://images.unsplash.com/photo-1626132646529-5006375bc864?auto=format&fit=crop&q=80&w=800' },
+            { id: 5, name: 'Tangy Bhel Puri', category: 'chaat', price: 65, desc: 'Mumbai style puffed rice mix with raw mango & garlic chutney.', spice: 'spicy', img: 'https://images.unsplash.com/photo-1510629954389-c1e0da47d414?auto=format&fit=crop&q=80&w=800' },
+            { id: 6, name: 'Aloo Tikki Chaat', category: 'chaat', price: 85, desc: 'Crispy potato tikkis with spicy peas gravy & house chutneys.', spice: 'spicy', img: 'https://images.unsplash.com/photo-1626776876729-bab4369a5a54?auto=format&fit=crop&q=80&w=800' },
+            { id: 7, name: 'Masala Lemonade', category: 'drinks', price: 45, desc: 'Fresh lemon juice with roasted cumin & soul-warming spices.', spice: 'medium', img: 'https://images.unsplash.com/photo-1513558116341-75fbc454123b?auto=format&fit=crop&q=80&w=800' },
+            { id: 8, name: 'Masala Buttermilk', category: 'drinks', price: 35, desc: 'Chilled buttermilk with fresh ginger, chili & roasted cumin.', spice: 'mild', img: 'https://images.unsplash.com/photo-1563227812-0ea4c22e6cc8?auto=format&fit=crop&q=80&w=800' }
+        ];
+
+        function getDiscountedPrice(item) {
+            if (item.isSpecial) return Math.round(item.price * 0.7);
+            return item.price;
+        }
+
+        let cart = [];
+        let currentItemToAdd = null;
+        let currentUser = null;
+        let assistantActive = false;
+        let assistantLang = 'en-US';
+        let convState = 'IDLE'; 
+        
+        // --- SPEECH UTILITIES ---
+        const Recognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+        const recognition = Recognition ? new Recognition() : null;
+        const synth = window.speechSynthesis;
+        let availableVoices = [];
+
+        function loadVoices() {
+            availableVoices = synth.getVoices();
+        }
+        
+        // Initial load
+        loadVoices();
+        if (synth.onvoiceschanged !== undefined) {
+            synth.onvoiceschanged = loadVoices;
+        }
+
+        if (recognition) {
+            recognition.continuous = false;
+            recognition.interimResults = false; 
+            recognition.maxAlternatives = 1;
+        }
+
+        // --- STORAGE ---
+        const Storage = {
+            getProfiles: () => JSON.parse(localStorage.getItem('chaat_profiles') || '{}'),
+            saveProfile: (name, data) => {
+                const profiles = Storage.getProfiles();
+                const key = name.toLowerCase().trim();
+                profiles[key] = { ...profiles[key], ...data, name: name, lastVisit: new Date() };
+                localStorage.setItem('chaat_profiles', JSON.stringify(profiles));
+            },
+            getProfile: (name) => {
+                if (!name) return null;
+                const profiles = Storage.getProfiles();
+                return profiles[name.toLowerCase().trim()] || null;
+            }
+        };
+
+        // --- CORE KIOSK LOGIC ---
+        function init() {
+            lucide.createIcons();
+            renderFoodGrid('pani-puri');
+            setupEventListeners();
+            
+            if (Object.keys(Storage.getProfiles()).length === 0) {
+                Storage.saveProfile('Rohit', { previousOrders: [1, 2], preferences: { spice: 'medium' } });
+            }
+        }
+
+        function startOrdering() {
+            document.getElementById('landing-page').classList.add('hidden');
+            document.getElementById('kiosk-ui').classList.remove('hidden');
+            window.scrollTo(0, 0);
+            setTimeout(() => { if (!assistantActive) toggleVoiceAssistant(); }, 1200);
+        }
+
+        // --- VOICE ASSISTANT LOGIC ---
+        let isSpeaking = false;
+        let isProcessing = false;
+        let nameRetries = 0;
+        let listenTimeout = null;
+
+        function toggleVoiceAssistant() {
+            if (isSpeaking) {
+                synth.cancel();
+                isSpeaking = false;
+            }
+
+            if (!assistantActive) {
+                assistantActive = true;
+                document.getElementById('assistant-bubble').classList.add('show');
+                resetConversation();
+            } else {
+                const micBtn = document.getElementById('mic-btn');
+                if (micBtn.classList.contains('listening')) {
+                    recognition.stop();
+                } else if (!isSpeaking && !isProcessing) {
+                    startListening();
+                }
+            }
+        }
+
+        function selectLanguage(lang) {
+            assistantLang = lang;
+            document.getElementById('language-picker').classList.add('hidden');
+            startGreeting();
+        }
+
+        function speak(text, callback) {
+            synth.cancel();
+            isSpeaking = true;
+            isProcessing = false;
+            
+            const utterance = new SpeechSynthesisUtterance(text);
+            utterance.lang = assistantLang;
+            utterance.rate = 0.88; 
+            utterance.pitch = 1.0; 
+
+            const setVoiceAndSpeak = () => {
+                const voices = synth.getVoices();
+                if (assistantLang === 'en-US') {
+                    // Optimized for maximum human quality
+                    const voice = voices.find(v => v.name.includes('Neural') || (v.name.includes('Google') && v.name.includes('US English') && v.name.includes('Online')))
+                               || voices.find(v => v.name.includes('Ava') || v.name.includes('Joanna') || v.name.includes('Samantha') || v.name.includes('Premium'))
+                               || voices.find(v => v.lang === 'en-US');
+                    if (voice) utterance.voice = voice;
+                } else if (assistantLang === 'kn-IN') {
+                    const voice = voices.find(v => v.lang.includes('kn') || v.name.includes('India') || v.name.includes('Google'));
+                    if (voice) utterance.voice = voice;
+                }
+                synth.speak(utterance);
+            };
+
+            if (synth.getVoices().length === 0) {
+                synth.addEventListener('voiceschanged', setVoiceAndSpeak, { once: true });
+            } else {
+                setVoiceAndSpeak();
+            }
+
+            document.getElementById('mic-btn').classList.add('thinking');
+            document.getElementById('status-label').innerText = assistantLang === 'en-US' ? "AI Speaking..." : "ಮಾತನಾಡುತ್ತಿದೆ...";
+
+            const safetyTimer = setTimeout(() => {
+                if (isSpeaking) finishSpeech();
+            }, 12000);
+
+            function finishSpeech() {
+                clearTimeout(safetyTimer);
+                isSpeaking = false;
+                document.getElementById('mic-btn').classList.remove('thinking');
+                document.getElementById('status-label').innerText = assistantLang === 'en-US' ? "Ready" : "ಸಿದ್ಧವಾಗಿದೆ";
+                if (callback && assistantActive) setTimeout(callback, 800);
+            }
+
+            utterance.onend = finishSpeech;
+            utterance.onerror = finishSpeech;
+        }
+
+        function startListening() {
+            if (!recognition || !assistantActive || isSpeaking || isProcessing) return;
+            
+            const micBtn = document.getElementById('mic-btn');
+            const feedback = document.getElementById('interaction-feedback');
+            
+            if (micBtn.classList.contains('listening')) return;
+            
+            micBtn.classList.remove('thinking');
+            micBtn.classList.add('listening');
+            feedback.classList.remove('hidden');
+            
+            document.getElementById('status-label').innerText = assistantLang === 'en-US' ? "I'm Listening..." : "ಹೇಳಿ...";
+            document.getElementById('transcription').innerText = "...";
+            
+            let finalResult = "";
+
+            try {
+                recognition.lang = assistantLang;
+                recognition.start();
+            } catch (e) {
+                console.error("Mic start error:", e);
+                isProcessing = false;
+                micBtn.classList.remove('listening');
+                feedback.classList.add('hidden');
+                return;
+            }
+
+            recognition.onresult = (event) => {
+                let interim = "";
+                let final = "";
+                for (let i = event.resultIndex; i < event.results.length; ++i) {
+                    if (event.results[i].isFinal) {
+                        final += event.results[i][0].transcript;
+                    } else {
+                        interim += event.results[i][0].transcript;
+                    }
+                }
+                
+                finalResult = (final + interim).trim();
+                
+                if (finalResult) {
+                    document.getElementById('transcription').innerText = `"${finalResult}"`;
+                }
+            };
+            
+            recognition.onend = () => {
+                console.log("Speech finished. Final result:", finalResult || "(empty)");
+                
+                micBtn.classList.remove('listening');
+                feedback.classList.add('hidden');
+                
+                if (finalResult && !isProcessing) {
+                    isProcessing = true;
+                    document.getElementById('status-label').innerText = "Processing...";
+                    setTimeout(() => { if (assistantActive) processInput(finalResult); }, 400);
+                } else if (!isProcessing) {
+                    document.getElementById('status-label').innerText = "Ready";
+                }
+            };
+
+            recognition.onerror = (e) => {
+                console.error("Recognition Error:", e.error);
+                isProcessing = false;
+                micBtn.classList.remove('listening');
+                feedback.classList.add('hidden');
+                document.getElementById('status-label').innerText = "Error: " + e.error;
+            };
+        }
+
+        function updateAssistantText(text) {
+            const el = document.getElementById('assistant-text');
+            if (el) el.innerText = text;
+        }
+
+        function startGreeting() {
+            nameRetries = 0;
+            convState = 'AWAITING_NAME';
+            const msg = assistantLang === 'en-US' 
+                ? "Namaste! I'm your ChaatBot assistant. This is today’s special Pani Puri and Samosa Chaat at 30% off. Before we start, may I know your name please?" 
+                : "ನಮಸ್ಕಾರ! ನಾನು ನಿಮ್ಮ ಚಾಟ್‌ಬಾಟ್ ಸಹಾಯಕಿ. ಇವತ್ತಿನ ವಿಷೇಶ ತಿಂಡಿಗಳಾದ ಪಾನಿ ಪುರಿ ಮತ್ತು ಸಮೋಸಾ ಚಾಟ್ ಮೇಲೆ 30% ರಿಯಾಯಿತಿ ಇದೆ. ಮೊದಲು ನಿಮ್ಮ ಹೆಸರನ್ನು ತಿಳಿಯಬಹುದೇ?";
+            updateAssistantText(msg);
+            speak(msg, startListening);
+        }
+
+        function processInput(input) {
+            if (convState === 'AWAITING_NAME' || convState === 'IDLE') {
+                handleNameInput(input);
+            } else if (convState === 'RETURNING_USER' || convState === 'ORDERING') {
+                handleOrderingInput(input);
+            } else if (convState === 'CONFIRMATION') {
+                handleConfirmationInput(input);
+            }
+        }
+
+        function handleNameInput(input) {
+            const raw = input.toLowerCase().trim();
+            const greetings = ['hi', 'hello', 'hey', 'namaste', 'namaskara', 'namaskar'];
+            
+            let cleaned = raw.replace(/my name is|i am|i'm|it's|this is|name is|is/g, '').trim();
+            let words = cleaned.split(' ').filter(w => w.length > 1);
+            let name = words.find(w => !greetings.includes(w)) || words[0];
+
+            if (greetings.includes(name) && words.length === 1 && nameRetries < 2) {
+                nameRetries++;
+                const msg = assistantLang === 'en-US' 
+                    ? "Welcome! I'd love to know your name so I can customize your experience."
+                    : "ನಮಸ್ಕಾರ! ನಿಮ್ಮ ಹಳೆಯ ರುಚಿಯ ಆಯ್ಕೆಯನ್ನು ನೆನಪಿಡಲು ನಿಮ್ಮ ಹೆಸರು ಬೇಕು. ಹೆಸರೇನು?";
+                updateAssistantText(msg);
+                speak(msg, startListening);
+            } else if (!name || name.length < 2) {
+                if (nameRetries < 1) {
+                    nameRetries++;
+                    const msg = assistantLang === 'en-US' ? "I didn't quite catch your name. Could you say it again?" : "ನಿಮ್ಮ ಹೆಸರು ಅರ್ಥವಾಗಲಿಲ್ಲ. ಇನ್ನೊಮ್ಮೆ ಹೇಳುತ್ತೀರಾ?";
+                    updateAssistantText(msg);
+                    speak(msg, startListening);
+                } else {
+                    proceedWithName("Guest");
+                }
+            } else {
+                proceedWithName(name);
+            }
+        }
+
+        function proceedWithName(name) {
+            currentUser = Storage.getProfile(name) || { name, isNew: true };
+            currentUser.name = name.charAt(0).toUpperCase() + name.slice(1);
+            
+            if (!currentUser.isNew) {
+                convState = 'RETURNING_USER';
+                const msg = assistantLang === 'en-US'
+                    ? `Great to see you again, ${currentUser.name}! Happy to have you back. This is today’s special Paneer Puri and Samosa Chaat at 30% off. Would you want to go for it, or go for your previous order, or order something totally different?`
+                    : `ಹಲೋ ${currentUser.name}, ಮತ್ತೊಮ್ಮೆ ಸ್ವಾಗತ! ನಮ್ಮಲ್ಲಿ ಪಾನಿ ಪುರಿ ಮತ್ತು ಸಮೋಸಾ ಚಾಟ್ ಮೇಲೆ 30% ರಿಯಾಯಿತಿ ಇದೆ. ಇದನ್ನು ಟ್ರೈ ಮಾಡುವಿರೇ, ಹಳೆಯ ಆರ್ಡರ್ ಮಾಡಲೇ ಅಥವಾ ಬೇರೆ ಏನಾದರೂ ಸವಿಯುವಿರೇ?`;
+                updateAssistantText(msg);
+                speak(msg, startListening);
+            } else {
+                convState = 'ORDERING';
+                Storage.saveProfile(name, { previousOrders: [], preferences: {} });
+                const msg = assistantLang === 'en-US'
+                    ? `Nice to meet you, ${currentUser.name}! I suggest starting with today's special Mumbai Pani Puri at 30% off. Would you like to try it, or shall I show you the full menu?`
+                    : `ಭೇಟಿಯಾಗಿದ್ದು ಸಂತೋಷ, ${currentUser.name}! ಇವತ್ತಿನ ವಿಷೇಶ ಪಾನಿ ಪುರಿ ಮೇಲೆ 30% ರಿಯಾಯಿತಿ ಇದೆ, ಕೊಡಲೇ? ಅಥವಾ ಪೂರ್ತಿ ಮೆನು ನೋಡುವಿರೇ?`;
+                updateAssistantText(msg);
+                speak(msg, startListening);
+            }
+        }
+
+        function addSpecialsToCart() {
+            const specials = FOOD_ITEMS.filter(i => i.isSpecial);
+            specials.forEach(s => {
+                const itemInCart = cart.find(c => c.id === s.id);
+                if (itemInCart) itemInCart.qty++;
+                else cart.push({...s, qty: 1, selectedSpice: 'medium'});
+            });
+            renderCart();
+            if (assistantActive) {
+                const msg = assistantLang === 'en-US' ? "Done! I've added the specials to your tray." : "ಖಂಡಿತ, ವಿಷೇಶ ತಿಂಡಿಗಳನ್ನು ಸೇರಿಸಿದ್ದೇನೆ.";
+                speak(msg);
+            }
+        }
+
+        function handleOrderingInput(input) {
+            let itemFound = null;
+            const raw = input.toLowerCase();
+
+            FOOD_ITEMS.forEach(item => {
+                const keywords = item.name.toLowerCase().split(' ');
+                const hasMatch = keywords.some(k => k.length > 3 && raw.includes(k));
+                if (hasMatch || raw.includes(item.category.replace('-', ' '))) {
+                    itemFound = item;
+                }
+            });
+
+            if ((raw.includes('usual') || raw.includes('previous') || raw.includes('before')) && currentUser && !currentUser.isNew) {
+                const profile = Storage.getProfile(currentUser.name);
+                if (profile && profile.previousOrders && profile.previousOrders.length > 0) {
+                    profile.previousOrders.slice(0, 2).forEach(id => {
+                        const item = FOOD_ITEMS.find(f => f.id === id);
+                        if (item) cart.push({...item, qty: 1, selectedSpice: 'medium'});
+                    });
+                    renderCart();
+                    requestConfirmationFromAI();
+                    return;
+                }
+            }
+
+            if (raw.includes('special') || raw.includes('offer') || raw.includes('discount')) {
+                const specials = FOOD_ITEMS.filter(i => i.isSpecial);
+                specials.forEach(s => cart.push({...s, qty: 1, selectedSpice: 'medium'}));
+                renderCart();
+                const msg = assistantLang === 'en-US'
+                    ? `Great choice! I've added today's specials with 30% off. Anything else?`
+                    : `ಒಳ್ಳೆಯ ಆಯ್ಕೆ! ರಿಯಾಯಿತಿ ದರದಲ್ಲಿ ವಿಷೇಶ ತಿಂಡಿಗಳನ್ನು ಸೇರಿಸಿದ್ದೇನೆ. ಬೇರೆ ಏನಾದರೂ ಬೇಕೆ?`;
+                updateAssistantText(msg);
+                speak(msg, startListening);
+                return;
+            }
+
+            if (itemFound) {
+                cart.push({...itemFound, qty: 1, selectedSpice: 'medium'});
+                renderCart();
+                const msg = assistantLang === 'en-US'
+                    ? `Sure, I've added ${itemFound.name} to your tray. Would you like anything else, or are you ready for checkout?`
+                    : `ಖಂಡಿತ, ${itemFound.name} ಸೇರಿಸಿದ್ದೇನೆ. ಬೇರೆ ಏನಾದರೂ ಬೇಕೆ ಅಥವಾ ಆರ್ಡರ್ ಕನ್ಫರ್ಮ್ ಮಾಡಲೇ?`;
+                updateAssistantText(msg);
+                speak(msg, startListening);
+            } else if (raw.includes('confirm') || raw.includes('done') || raw.includes('yes') || raw.includes('that is it') || raw.includes('checkout')) {
+                requestConfirmationFromAI();
+            } else {
+                const msg = assistantLang === 'en-US'
+                    ? "I'm sorry, I didn't catch that. We have specials on Pani Puri and Samosa Chaat today. What can I get you?"
+                    : "ಕ್ಷಮಿಸಿ, ಅರ್ಥವಾಗಲಿಲ್ಲ. ಇವತ್ತು ಪಾನಿ ಪುರಿ ಮತ್ತು ಸಮೋಸಾ ಚಾಟ್ ಮೇಲೆ ವಿಷೇಶ ರಿಯಾಯಿತಿ ಇದೆ. ಏನು ಕೊಡಲಿ?";
+                updateAssistantText(msg);
+                speak(msg, startListening);
+            }
+        }
+
+        function requestConfirmationFromAI() {
+            if (cart.length === 0) {
+                speak("Your tray is empty. What would you like?", startListening);
+                return;
+            }
+            convState = 'CONFIRMATION';
+            const total = cart.reduce((acc, curr) => acc + (getDiscountedPrice(curr) * curr.qty), 0);
+            const msg = assistantLang === 'en-US'
+                ? `Ready to go! You have ${cart.length} items. Total is ₹${total}. Shall I proceed to checkout?`
+                : `ಆಯ್ತು. ಒಟ್ಟು ${cart.length} ತಿಂಡಿಗಳು. ₹${total} ಆಗತ್ತೆ. ಕನ್ಫರ್ಮ್ ಮಾಡಲೇ?`;
+            updateAssistantText(msg);
+            speak(msg, startListening);
+        }
+
+        function handleConfirmationInput(input) {
+            if (input.includes('yes') || input.includes('proceed') || input.includes('confirm') || input.includes('haudu')) {
+                openSummary();
+            } else {
+                convState = 'ORDERING';
+                speak("No problem. What would you like to add instead?", startListening);
+            }
+        }
+
+        // --- CHECKOUT & PAYMENT ---
+        function openSummary() {
+            const modal = document.getElementById('summary-modal');
+            const container = document.getElementById('summary-items');
+            const totalEl = document.getElementById('summary-total');
+            
+            container.innerHTML = cart.map(i => {
+                const price = getDiscountedPrice(i);
+                return `
+                <div style="display: flex; justify-content: space-between; margin-bottom: 0.75rem;">
+                    <div>
+                        <div style="font-weight: 600; color: #111;">${i.qty}x ${i.name}</div>
+                        <div style="font-size: 0.8rem; color: #777;">Spice: ${i.selectedSpice} ${i.isSpecial ? '<span style="color: var(--accent)">(30% Off)</span>' : ''}</div>
+                    </div>
+                    <div style="font-weight: 600; color: #111;">₹${price * i.qty}</div>
+                </div>
+            `}).join('');
+            
+            const total = cart.reduce((acc, curr) => acc + (getDiscountedPrice(curr) * curr.qty), 0);
+            totalEl.innerText = `₹${total}.00`;
+            modal.classList.remove('hidden');
+        }
+
+        function closeSummary() { document.getElementById('summary-modal').classList.add('hidden'); }
+
+        function openPayment() {
+            closeSummary();
+            document.getElementById('payment-modal').classList.remove('hidden');
+            // Auto-simulate scanning after 3s
+            setTimeout(() => simulatePayment('UPI'), 4000);
+        }
+
+        function closePayment() { document.getElementById('payment-modal').classList.add('hidden'); }
+
+        function simulatePayment(method) {
+            const qr = document.getElementById('qr-container');
+            qr.innerHTML = `<div style="color: var(--accent);"><i data-lucide="check-circle" style="width: 80px; height: 80px;"></i><p style="margin-top: 1rem; font-weight: 700;">Success!</p></div>`;
+            lucide.createIcons();
+            
+            setTimeout(() => {
+                closePayment();
+                startPreparationFlow();
+            }, 1500);
+        }
+
+        // --- PREPARATION TRACKING ---
+        function startPreparationFlow() {
+            if (currentUser && currentUser.name) {
+                const profile = Storage.getProfile(currentUser.name) || {};
+                const prevOrders = [...(profile.previousOrders || []), ...cart.map(i => i.id)];
+                Storage.saveProfile(currentUser.name, { previousOrders: prevOrders });
+            }
+
+            document.getElementById('prep-screen').classList.remove('hidden');
+            const progress = document.getElementById('prep-progress');
+            const title = document.getElementById('prep-status-title');
+            
+            const steps = [
+                { p: 10, t: "Order Confirmed", m: "We're printing your tokens and getting the hygiene kit ready." },
+                { p: 35, t: "Assembling Dishes", m: "Mixing fresh chutneys and selecting the crispiest puris." },
+                { p: 65, t: "Adding Toppings", m: "Sprinkling freshly chopped coriander and masala." },
+                { p: 90, t: "Final Quality Check", m: "Checking automated portion sizes and spice accuracy." },
+                { p: 100, t: "Ready for Pickup!", m: "Please collect from the dispenser bay below." }
+            ];
+
+            let stepIdx = 0;
+            const updateStep = () => {
+                if (stepIdx >= steps.length) {
+                    setTimeout(() => showFeedback(), 2000);
+                    return;
+                }
+                const s = steps[stepIdx];
+                progress.style.width = s.p + '%';
+                title.innerText = s.t;
+                document.getElementById('prep-talk').innerText = s.m;
+                
+                // Update dots
+                document.querySelectorAll('.status-dot').forEach((d, i) => {
+                    d.classList.remove('active', 'done');
+                    if (i < stepIdx) d.classList.add('done');
+                    if (i === stepIdx) d.classList.add('active');
+                });
+
+                speak(s.m);
+                stepIdx++;
+                setTimeout(updateStep, 4000);
+            };
+
+            updateStep();
+        }
+
+        // --- FEEDBACK ---
+        function showFeedback() {
+            document.getElementById('prep-screen').classList.add('hidden');
+            document.getElementById('feedback-screen').classList.remove('hidden');
+        }
+
+        let currentRating = 0;
+        function rate(n) {
+            currentRating = n;
+            document.querySelectorAll('.star').forEach((s, i) => {
+                s.classList.toggle('active', i < n);
+                s.style.fill = i < n ? 'var(--secondary)' : 'none';
+            });
+        }
+
+        function finishFeedback() {
+            document.getElementById('feedback-screen').classList.add('hidden');
+            alert('Thank you! ChaatBot will remember your taste for next time.');
+            cart = [];
+            renderCart();
+            convState = 'IDLE';
+        }
+
+        // --- RENDERERS ---
+        function renderFoodGrid(category) {
+            const container = document.getElementById('food-container');
+            const filtered = category === 'all' ? FOOD_ITEMS : FOOD_ITEMS.filter(i => i.category === category);
+            
+            container.innerHTML = filtered.map(item => `
+                <div class="food-card">
+                    <div class="food-img">
+                        <img src="${item.img}" alt="${item.name}" referrerpolicy="no-referrer">
+                    </div>
+                    <div class="food-info">
+                        <div class="food-header">
+                            <h3 style="font-size: 1.1rem; flex: 1;">${item.name}</h3>
+                            <div style="text-align: right;">
+                                ${item.isSpecial ? `<span style="text-decoration: line-through; font-size: 0.8rem; color: var(--text-muted);">₹${item.price}</span><br>` : ''}
+                                <span class="food-price">₹${getDiscountedPrice(item)}</span>
+                            </div>
+                        </div>
+                        <p class="food-desc">${item.desc}</p>
+                        <div style="margin-bottom: 1.5rem;">
+                            <span class="spice-badge" style="color: var(--spice-${item.spice})">
+                                <i data-lucide="flame" style="width: 12px"></i>
+                                ${item.spice.charAt(0).toUpperCase() + item.spice.slice(1)}
+                            </span>
+                        </div>
+                        <button class="btn-add" onclick="openCustomizer(${item.id})">
+                            <i data-lucide="plus-circle" style="width: 18px"></i>
+                            <span>Add to Tray</span>
+                        </button>
+                    </div>
+                </div>
+            `).join('');
+            lucide.createIcons();
+        }
+
+        function renderCart() {
+            const container = document.getElementById('basket-items');
+            const totalEl = document.getElementById('total-amount');
+            const countEl = document.getElementById('cart-count');
+
+            if (cart.length === 0) {
+                container.innerHTML = `
+                    <div style="text-align: center; color: var(--text-muted); margin-top: 4rem;">
+                        <i data-lucide="shopping-basket" style="width: 48px; height: 48px; margin-bottom: 1rem; opacity: 0.5;"></i>
+                        <p>Your tray is empty</p>
+                    </div>`;
+                totalEl.innerText = '₹0.00';
+                countEl.innerText = '0 Items';
+                lucide.createIcons();
+                return;
+            }
+
+            container.innerHTML = cart.map((item, idx) => `
+                <div class="basket-item pop">
+                    <div style="width: 60px; height: 60px; border-radius: 8px; overflow: hidden; background: #222;">
+                        <img src="${item.img}" style="width: 100%; height: 100%; object-fit: cover;">
+                    </div>
+                    <div class="basket-item-info" style="flex: 1;">
+                        <h4>${item.name}</h4>
+                        <div style="display: flex; gap: 8px; font-size: 0.75rem; color: var(--text-muted);">
+                            <span>${item.selectedSpice}</span>
+                        </div>
+                        <div class="quantity-controls">
+                            <button class="qty-btn" onclick="updateQty(${idx}, -1)"><i data-lucide="minus" style="width: 14px"></i></button>
+                            <span>${item.qty}</span>
+                            <button class="qty-btn" onclick="updateQty(${idx}, 1)"><i data-lucide="plus" style="width: 14px"></i></button>
+                        </div>
+                    </div>
+                    <div style="font-weight: 700; color: var(--secondary);">₹${getDiscountedPrice(item) * item.qty}</div>
+                </div>
+            `).join('');
+
+            const total = cart.reduce((acc, curr) => acc + (getDiscountedPrice(curr) * curr.qty), 0);
+            totalEl.innerText = `₹${total}.00`;
+            countEl.innerText = `${cart.length} Items`;
+            lucide.createIcons();
+        }
+
+        // --- UTILS ---
+        function openCustomizer(id) {
+            currentItemToAdd = FOOD_ITEMS.find(i => i.id === id);
+            document.getElementById('modal-item-name').innerText = currentItemToAdd.name;
+            document.getElementById('custom-modal').classList.remove('hidden');
+        }
+
+        function closeModal() {
+            document.getElementById('custom-modal').classList.add('hidden');
+            currentItemToAdd = null;
+        }
+
+        function confirmAdd() {
+            const selectedSpiceOption = document.querySelector('.spice-opt.selected');
+            const selectedSpice = selectedSpiceOption ? selectedSpiceOption.dataset.spice : 'medium';
+            const itemInCart = cart.find(i => i.id === currentItemToAdd.id && i.selectedSpice === selectedSpice);
+
+            if (itemInCart) {
+                itemInCart.qty += 1;
+            } else {
+                cart.push({
+                    ...currentItemToAdd,
+                    qty: 1,
+                    selectedSpice: selectedSpice
+                });
+            }
+
+            closeModal();
+            renderCart();
+            
+            const cartCount = document.getElementById('cart-count');
+            cartCount.classList.add('pop');
+            setTimeout(() => cartCount.classList.remove('pop'), 300);
+        }
+
+        function updateQty(idx, delta) {
+            cart[idx].qty += delta;
+            if (cart[idx].qty <= 0) cart.splice(idx, 1);
+            renderCart();
+        }
+
+        function checkout() {
+            if (cart.length === 0) return;
+            openSummary();
+        }
+
+        function resetConversation() {
+            document.getElementById('language-picker').classList.remove('hidden');
+            document.getElementById('assistant-text').innerText = "Namaste! I'm ChaatBot. Select your language to begin.";
+            document.getElementById('transcription').innerText = "";
+        }
+
+        function stopInteraction() {
+            synth.cancel();
+            if (recognition) recognition.stop();
+        }
+
+        function setupEventListeners() {
+            document.querySelectorAll('#category-sidebar .nav-item').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    document.querySelectorAll('#category-sidebar .nav-item').forEach(b => b.classList.remove('active'));
+                    btn.classList.add('active');
+                    renderFoodGrid(btn.dataset.category);
+                });
+            });
+
+            document.querySelectorAll('.spice-opt').forEach(opt => {
+                opt.addEventListener('click', () => {
+                    document.querySelectorAll('.spice-opt').forEach(o => o.classList.remove('selected'));
+                    opt.classList.add('selected');
+                });
+            });
+
+            document.querySelectorAll('.add-on').forEach(chip => {
+                chip.addEventListener('click', () => chip.classList.toggle('selected'));
+            });
+        }
+
+        window.onload = init;
+    </script>
+</body>
+</html>
+

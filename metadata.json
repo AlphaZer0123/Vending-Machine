@@ -1,0 +1,6 @@
+{
+  "name": "ChaatBot",
+  "description": "AI-Powered Indian Street Food Vending Platform",
+  "requestFramePermissions": ["microphone"],
+  "majorCapabilities": []
+}
